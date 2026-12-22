@@ -17,6 +17,12 @@ The plugin is configured for one NOCA Lite sandbox at a time.
 
 ## Install
 
+From npm:
+
+```sh
+dsh plugin --profile web add dsh-noca
+```
+
 From GitHub:
 
 ```sh
@@ -31,7 +37,7 @@ cd dsh-noca
 dsh plugin --profile web add "$PWD"
 ```
 
-The package declares a `dsh.bundle`, so `dsh plugin add` adds it to the profile's bundle stack. Restart DSH to load it. npm publication is pending; the package name is `dsh-noca`.
+The package declares a `dsh.bundle`, so `dsh plugin add` adds it to the profile's bundle stack. Restart DSH to load it.
 
 ## Configure
 
