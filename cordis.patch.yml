@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-noca
+      name: dsh-noca
+      config:
+        sandbox: ''
