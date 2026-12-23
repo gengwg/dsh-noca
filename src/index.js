@@ -241,7 +241,16 @@ function renderJson(_args, value) {
   return [{ type: 'text', text: JSON.stringify(value, null, 2) }]
 }
 
-function boundOutput(value, maxChars) {
+/** Action replies repeat full screenshots inline, which would crowd the outcome out of the cap. */
+function omitBase64(value) {
+  return JSON.parse(JSON.stringify(value, (key, item) => key === 'base64' && typeof item === 'string'
+    ? `[${item.length} base64 characters omitted; use noca_view for a screenshot]`
+    : item))
+}
+
+function boundOutput(original, maxChars) {
+  if (JSON.stringify(original).length <= maxChars) return original
+  const value = omitBase64(original)
   const serialized = JSON.stringify(value)
   if (serialized.length <= maxChars) return value
   return {
