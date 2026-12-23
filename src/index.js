@@ -468,7 +468,7 @@ export function apply(ctx, config = {}) {
 
   ctx.tools.register(defineTool({
     name: 'noca_view',
-    description: 'Capture the configured NOCA target desktop as an image and return its state_id and dimensions. Does not change the target; starts a Lite session if none is running. Use the state_id in computer action requests and take a new view after UI changes. The image requires an image-capable model route.',
+    description: 'Capture the configured NOCA target desktop as an image and return its state_id and dimensions. Does not change the target; starts a Lite session if none is running. Use the state_id in visual computer action requests and take a new view after UI changes; actions on an accessibility ref need the state_id of a retained accessibility snapshot instead. The image requires an image-capable model route.',
     parameters: {},
     output: {
       schema: {

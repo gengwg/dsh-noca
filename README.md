@@ -4,12 +4,12 @@ An optional [NVIDIA NOCA](https://github.com/NVIDIA/NOCA) Lite desktop-control a
 
 It exposes NOCA's route-allowlisted Lite controller commands as four DSH tools, with approval gates and attachment-backed screenshots. It does not install NOCA and does not replace DSH's native Computer Use provider.
 
-**Status: experimental, and off until configured.** NOCA's current release (`v0.0.1`, 2026-12-16) still fails to link a sandbox on Linux; use a NOCA build containing [PR #104](https://github.com/NVIDIA/NOCA/pull/104) (merged to main 2026-12-22). The target must be X11; Wayland is not supported yet ([#81](https://github.com/NVIDIA/NOCA/issues/81)). NOCA's secure target credential path had unresolved delivery failures in testing ([#103](https://github.com/NVIDIA/NOCA/issues/103)).
+**Status: experimental, and off until configured.** Use NOCA [`v0.0.2`](https://github.com/NVIDIA/NOCA/releases/tag/v0.0.2) (2026-12-23) or later; `v0.0.1` cannot link a sandbox on Linux. The target must be X11; Wayland is not supported yet ([#81](https://github.com/NVIDIA/NOCA/issues/81)). NOCA's secure target credential path had unresolved delivery failures in testing ([#103](https://github.com/NVIDIA/NOCA/issues/103)).
 
 ## Requirements
 
 - DSH `>=0.3.0-rc.4` (Node `>=24.22.3`).
-- A NOCA build with the Linux sandbox-link fix, a running operator gateway, and a linked **Lite** sandbox.
+- NOCA `v0.0.2` or later, a running operator gateway, and a linked **Lite** sandbox.
 - A target with an X11 desktop session. The plugin uses the NOCA CLI's existing operator configuration and credentials.
 - Attachment storage in the DSH profile (for `noca_view`). The built-in profiles include it.
 
@@ -81,7 +81,6 @@ Paths carry no query string; pass query parameters with `params`. Direct `GET /s
 
 ## Limitations
 
-- NOCA `v0.0.1` cannot link sandboxes on Linux; use a main build or a later release containing PR #104.
 - X11 target only; Wayland is not supported by NOCA's Linux visual adapter.
 - NOCA's MCP and scoped external-client credentials are not available ([#97](https://github.com/NVIDIA/NOCA/issues/97), [#98](https://github.com/NVIDIA/NOCA/issues/98)); this adapter wraps the CLI instead of using a scoped token.
 - Only one sandbox per plugin configuration; no generic NOCA Native-agent planning is exposed.
