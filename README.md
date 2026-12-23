@@ -57,7 +57,7 @@ Restart DSH after editing the patch. `command` may be omitted when `noca` is on 
 | `sandbox` | `''` | Linked NOCA Lite sandbox name. Empty leaves the adapter off. |
 | `command` | `noca` | NOCA CLI executable: a bare name on `PATH` or an absolute path. `~/` expands. |
 | `timeoutMs` | `120000` | Default wait for ordinary CLI calls; view and request timeouts may extend it. |
-| `maxOutputChars` | `30000` | Model-visible cap for JSON tool results. |
+| `maxOutputChars` | `30000` | Model-visible cap for JSON tool results. A larger result drops inline base64 data first, then is cut. |
 
 ## Tools
 

@@ -301,6 +301,47 @@ test('plugin tools, session auto-start, approval gate, and screenshot attachment
   } finally { fake.cleanup() }
 })
 
+test('oversized replies drop inline image data but keep the action outcome', async () => {
+  const image = { base64: 'A'.repeat(40000), decoded_bytes: 30000, disposition: 'inline', media_type: 'image/png' }
+  const send = (extra = {}) => ({
+    status_code: 200,
+    body: { data: {
+      final_successor: { state_id: 'state-2', visual: { image } },
+      final_successor_state_id: 'state-2',
+      results: [{ action: 'click', dispatched: true, successor: { state_id: 'state-2', visual: { image } } }],
+      ...extra,
+    } },
+  })
+  const click = { service: 'computer', method: 'POST', path: '/mouse/click', body: { state_id: 'state-1', target: { focused: true } } }
+  const request = async (reply) => {
+    const fake = makeCli({ send: reply })
+    try {
+      const { ctx, tools } = fakeCtx()
+      apply(ctx, { sandbox: 'cua-1', command: fake.path, timeoutMs: 5000, maxOutputChars: 30000 })
+      return await tools.get('noca_request').execute(click, exec)
+    } finally {
+      fake.cleanup()
+    }
+  }
+
+  const result = await request(send())
+  assert.equal(result.truncated, undefined)
+  assert.equal(result.body.data.final_successor_state_id, 'state-2')
+  assert.equal(result.body.data.results[0].dispatched, true)
+  assert.match(result.body.data.results[0].successor.visual.image.base64, /^\[40000 base64 characters omitted/)
+  assert.equal(result.body.data.final_successor.visual.image.media_type, 'image/png')
+
+  // A reply that is still too large is cut, without spending the preview on image data.
+  const cut = await request(send({ text: 'x'.repeat(50000) }))
+  assert.equal(cut.truncated, true)
+  assert.equal(cut.preview.length, 30000)
+  assert.ok(!cut.preview.includes('AAAA'))
+
+  // Replies within the cap are returned unchanged.
+  const small = { status_code: 200, body: { media_type: 'application/octet-stream', base64: 'QUJD' } }
+  assert.deepEqual(await request(small), small)
+})
+
 test('catalog failure asks instead of silently allowing a route', async () => {
   const fake = makeCli({ catalogError: true })
   try {
